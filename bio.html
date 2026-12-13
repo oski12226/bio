@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Znajdź mnie tutaj</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-highlight: rgba(255, 255, 255, 0.3);
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(102, 126, 234, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(118, 75, 162, 0.3) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a1a 0%, #14142e 50%, #0d0d1f 100%);
+            
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -2;
+            animation: float 25s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.4), transparent);
+            top: -250px; left: -250px;
+        }
+
+        .orb-2 {
+            width: 450px; height: 450px;
+            background: radial-gradient(circle, rgba(118, 75, 162, 0.4), transparent);
+            bottom: -200px; right: -200px;
+            animation-delay: -12s;
+        }
+
+        .orb-3 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(98, 114, 255, 0.3), transparent);
+            top: 50%; left: 60%;
+            animation-delay: -7s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(40px, -30px) scale(1.08); }
+            50% { transform: translate(-20px, 20px) scale(0.96); }
+            75% { transform: translate(30px, 15px) scale(1.04); }
+        }
+
+        .container { max-width: 500px; margin: 0 auto; }
+
+        .glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 2px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 50px 40px;
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 var(--glass-highlight);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-container::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 10s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header { text-align: center; margin-bottom: 40px; position: relative; z-index: 1; }
+
+        .title {
+            font-size: 2.5em;
+            background: linear-gradient(90deg, #fff, #e0e0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle { color: rgba(255, 255, 255, 0.6); font-size: 1.1em; letter-spacing: 1px; }
+
+        .social-links { display: grid; gap: 18px; position: relative; z-index: 1; }
+
+        .link-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .link-card:hover::before { left: 100%; }
+
+        .link-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--glass-highlight);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .link-card:hover i { transform: scale(1.1) rotate(-5deg); }
+
+        .icon {
+            font-size: 1.8em;
+            width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .content { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+
+        .site-name { font-size: 1.2em; font-weight: 600; color: white; }
+
+        .site-desc { font-size: 0.85em; color: rgba(255, 255, 255, 0.5); }
+
+        .arrow-icon {
+            margin-left: auto;
+            opacity: 0.4;
+            transition: transform 0.3s ease;
+        }
+
+        .link-card:hover .arrow-icon { transform: translateX(5px); opacity: 0.8; }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85em;
+        }
+
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: particle-float 20s infinite linear;
+        }
+
+        @keyframes particle-float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .glass-container { padding: 35px 25px; }
+            .title { font-size: 1.8em; }
+            .link-card { padding: 16px 20px; }
+            .icon { width: 40px; height: 40px; font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container">
+        <div class="glass-container">
+            <header class="header">
+                <h1 class="title">Znajdź mnie tutaj</h1>
+                <p class="subtitle">Obserwuj moje treści na wszystkich platformach</p>
+            </header>
+
+            <nav class="social-links">
+                <!-- TikTok -->
+                <a href="https://tiktok.com/@oski12226" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon"><i class="fab fa-tiktok"></i></div>
+                    <div class="content">
+                        <span class="site-name">TikTok</span>
+                        <span class="site-desc">@oski12226 - Zdjęcia, filmy i ciekawe kadry</span>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com/oski12226" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon"><i class="fab fa-instagram"></i></div>
+                    <div class="content">
+                        <span class="site-name">Instagram</span>
+                        <span class="site-desc">@oski12226 - Zdjęcia, filmy i ciekawe kadry</span>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+
+                <!-- WhatsApp Channel -->
+                <a href="https://whatsapp.com/channel/0029VbDbOP1ADTOFsUcsjG2Y" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="content">
+                        <span class="site-name">WhatsApp Channel</span>
+                        <span class="site-desc">Dołącz do mojego kanału - Głównie publikowane zdjęcia</span>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+
+                <!-- Mapa pojazdów ZTM -->
+                <a href="https://oski12226.github.io/mkm" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <div class="content">
+                        <span class="site-name">Mapa Pojazdów ZTM</span>
+                        <span class="site-desc">Śledź lokalizację autobusów i tramwajów w czasie rzeczywistym</span>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/oski12226" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon"><i class="fab fa-github"></i></div>
+                    <div class="content">
+                        <span class="site-name">GitHub</span>
+                        <span class="site-desc">@oski12226 - Moje projekty open source</span>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+
+                <!-- Portfolio HTML 1 -->
+                <a href="https://oski12226.github.io/html1" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon"><i class="fas fa-code"></i></div>
+                    <div class="content">
+                        <span class="site-name">Strona HTML 1</span>
+                        <span class="site-desc">Moja pierwsza strona html - Symulator zbierania kaucji</span>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+
+                <!-- Portfolio HTML 2 -->
+                <a href="https://oski12226.github.io/html2" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="content">
+                        <span class="site-name">Strona HTML 2</span>
+                        <span class="site-desc">Druga strona html - Gra typu Geometry Dash</span>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+
+                <!-- Portfolio HTML 3 -->
+                <a href="https://oski12226.github.io/html3" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="content">
+                        <span class="site-name">Strona HTML 3</span>
+                        <span class="site-desc">Trzecia strona html - strona z podpowiedziami do gry internetowej GeoGussr</span>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+
+                <!-- Portfolio HTML 4 -->
+                <a href="https://oski12226.github.io/html4" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <div class="icon"><i class="fas fa-rocket"></i></div>
+                    <div class="content">
+                        <span class="site-name">Strona HTML 4 (nie aktywne)</span>
+                        <span class="site-desc">Brak opisu - nie aktywne</span>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+            </nav>
+
+            <footer class="footer">
+                <p> Autor: oski12226</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Cząsteczki tła -->
+    <script>
+        const particlesContainer = document.getElementById('particles');
+        
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 6 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.animationDelay = `${Math.random() * 20}s`;
+            particle.style.animationDuration = `${20 + Math.random() * 15}s`;
+            
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
